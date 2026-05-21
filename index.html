@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SSP-001 · China DC Refresh</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f9fafb;
+      color: #111827;
+      padding: 2rem;
+    }
+
+    h1 { font-size: 1.875rem; font-weight: 700; }
+    h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+
+    .subtitle { color: #6b7280; font-size: 0.875rem; margin-top: 0.25rem; }
+
+    .space-y > * + * { margin-top: 1.5rem; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Project Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      font-size: 0.875rem;
+    }
+    .info-grid .label { color: #6b7280; font-size: 0.8rem; margin-bottom: 0.2rem; }
+    .info-grid .value { font-weight: 600; }
+
+    /* Table styles */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead tr { border-bottom: 2px solid #e5e7eb; }
+    thead th {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    tbody tr { border-bottom: 1px solid #f3f4f6; }
+    tbody tr:hover { background: #f9fafb; }
+    tbody td { padding: 0.6rem 0.75rem; color: #374151; }
+
+    /* Status badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .badge-green  { background: #dcfce7; color: #15803d; }
+    .badge-yellow { background: #fef9c3; color: #a16207; }
+    .badge-red    { background: #fee2e2; color: #b91c1c; }
+    .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+    .badge-gray   { background: #f3f4f6; color: #4b5563; }
+
+    /* Sub-projects */
+    .subproject {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      background: #fff;
+    }
+    .subproject:last-child { margin-bottom: 0; }
+
+    /* Timeline */
+    .timeline-header {
+      display: grid;
+      grid-template-columns: 120px repeat(11, 1fr);
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 120px repeat(11, 1fr);
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    .timeline-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .timeline-track {
+      grid-column: 2 / -1;
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      height: 18px;
+      gap: 2px;
+    }
+    .bar {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .bar-green  { background: #4ade80; }
+    .bar-yellow { background: #facc15; }
+    .bar-gray   { background: #d1d5db; }
+
+    /* Milestones */
+    .milestone-row {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      font-size: 0.875rem;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .milestone-row.header {
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Risks */
+    .risk-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1.5fr 1fr 1fr 2.5fr;
+      font-size: 0.875rem;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .risk-row.header {
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Header tag strip */
+    .tag-strip {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .risk-row  { grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+      .timeline-header, .timeline-row { grid-template-columns: 80px repeat(11, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="space-y">
+
+  <!-- ── Header ── -->
+  <div>
+    <h1>China DC Refresh</h1>
+    <div class="subtitle">SSP-001 · Code Name: TR-DC</div>
+    <div class="tag-strip">
+      <span class="badge badge-yellow">🟡 In Progress</span>
+      <span class="badge badge-gray">📅 Production ETA: Feb-2027</span>
+      <span class="badge badge-blue">🔒 Confidential</span>
+      <span class="badge badge-green">📦 BOM Required</span>
+    </div>
+  </div>
+
+  <!-- ── Project Info ── -->
+  <div class="card">
+    <h2>Project Info</h2>
+    <div class="info-grid">
+      <div>
+        <div class="label">Project Full Name</div>
+        <div class="value">China DC Refresh</div>
+      </div>
+      <div>
+        <div class="label">Project Code Name</div>
+        <div class="value">TR-DC</div>
+      </div>
+      <div>
+        <div class="label">Sponsor Org</div>
+        <div class="value">ASE</div>
+      </div>
+      <div>
+        <div class="label">Owner</div>
+        <div class="value">Amber</div>
+      </div>
+      <div>
+        <div class="label">Status</div>
+        <div class="value">🟡 In Progress</div>
+      </div>
+      <div>
+        <div class="label">Production ETA</div>
+        <div class="value">Feb-2027</div>
+      </div>
+      <div>
+        <div class="label">BOM Required</div>
+        <div class="value">✔ Yes</div>
+      </div>
+      <div>
+        <div class="label">Spending Year</div>
+        <div class="value">2027</div>
+      </div>
+      <div>
+        <div class="label">Forecasted</div>
+        <div class="value">✔ Yes</div>
+      </div>
+      <div>
+        <div class="label">Confidential</div>
+        <div class="value">☑ Yes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Timeline ── -->
+  <div class="card">
+    <h2>Project Timeline</h2>
+
+    <div class="timeline-header">
+      <div></div>
+      <div>05/26</div><div>06/26</div><div>07/26</div><div>08/26</div>
+      <div>09/26</div><div>10/26</div><div>11/26</div><div>12/26</div>
+      <div>01/27</div><div>02/27</div><div>03/27</div>
+    </div>
+
+    <!-- Initiation: col 1–2 -->
+    <div class="timeline-row">
+      <div class="timeline-label">Initiation</div>
+      <div class="timeline-track">
+        <div class="bar bar-green" style="grid-column: 1 / 2;"></div>
+      </div>
+    </div>
+
+    <!-- Requirements: col 2–3 -->
+    <div class="timeline-row">
+      <div class="timeline-label">Requirements</div>
+      <div class="timeline-track">
+        <div class="bar bar-green" style="grid-column: 2 / 3;"></div>
+      </div>
+    </div>
+
+    <!-- Procurement: col 3–9 -->
+    <div class="timeline-row">
+      <div class="timeline-label">Procurement</div>
+      <div class="timeline-track">
+        <div class="bar bar-yellow" style="grid-column: 3 / 9;"></div>
+      </div>
+    </div>
+
+    <!-- Build & Delivery: col 9–10 -->
+    <div class="timeline-row">
+      <div class="timeline-label">Build & Delivery</div>
+      <div class="timeline-track">
+        <div class="bar bar-gray" style="grid-column: 9 / 10;"></div>
+      </div>
+    </div>
+
+    <!-- Deployment: col 10–11 -->
+    <div class="timeline-row">
+      <div class="timeline-label">Deployment</div>
+      <div class="timeline-track">
+        <div class="bar bar-gray" style="grid-column: 10 / 11;"></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex; gap:1.25rem; margin-top:1rem; font-size:0.75rem; color:#6b7280;">
+      <span><span style="display:inline-block;width:12px;height:12px;background:#4ade80;border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Complete</span>
+      <span><span style="display:inline-block;width:12px;height:12px;background:#facc15;border-radius:2px;margin-right:4px;vertical-align:middle;"></span>In Progress</span>
+      <span><span style="display:inline-block;width:12px;height:12px;background:#d1d5db;border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Pending</span>
+    </div>
+  </div>
+
+  <!-- ── Sub-projects ── -->
+  <div class="card">
+    <h2>Sub-projects</h2>
+    <div class="subproject">
+      <div>SSP-001-01 · <strong>Server Refresh</strong></div>
+      <div>Andrew &nbsp;<span class="badge badge-green">🟢 Active</span></div>
+    </div>
+    <div class="subproject">
+      <div>SSP-001-02 · <strong>Switch Refresh</strong></div>
+      <div>Stephanie &nbsp;<span class="badge badge-yellow">🟡 Planning</span></div>
+    </div>
+  </div>
+
+  <!-- ── BOM & Procurement ── -->
+  <div class="card">
+    <h2>BOM &amp; Procurement</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>BOM ID</th>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Vendor</th>
+            <th>PO#</th>
+            <th>BOM Status</th>
+            <th>PO Status</th>
+            <th>PO ETA</th>
+            <th>Received</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BOM001</td>
+            <td>Server</td>
+            <td>20</td>
+            <td>Lenovo</td>
+            <td>PO1001, PO1004</td>
+            <td><span class="badge badge-yellow">🟡 Ordered</span></td>
+            <td><span class="badge badge-yellow">🟡 Partially Ordered</span></td>
+            <td>Jan-2027</td>
+            <td>0 / 20</td>
+          </tr>
+          <tr>
+            <td>BOM002</td>
+            <td>Switch</td>
+            <td>40</td>
+            <td>Cisco</td>
+            <td>PO1002, PO1005</td>
+            <td><span class="badge badge-red">🔴 Delayed</span></td>
+            <td><span class="badge badge-red">🔴 Behind Schedule</span></td>
+            <td>Mar-2027</td>
+            <td>0 / 40</td>
+          </tr>
+          <tr>
+            <td>BOM003</td>
+            <td>Rack</td>
+            <td>5</td>
+            <td>Dell</td>
+            <td>PO1003</td>
+            <td><span class="badge badge-green">🟢 Complete</span></td>
+            <td><span class="badge badge-green">🟢 Fully Ordered</span></td>
+            <td>Dec-2026</td>
+            <td>5 / 5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── IS Material Delivery Tracking ── -->
+  <div class="card">
+    <h2>IS Material Delivery Tracking</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>BOM Item</th>
+            <th>PO#</th>
+            <th>PO ETA</th>
+            <th>IS Need By</th>
+            <th>IS Handover Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Server</td>
+            <td>PO1001, PO1004</td>
+            <td>Jan-2027</td>
+            <td>Feb-2027</td>
+            <td>Feb-2027</td>
+            <td><span class="badge badge-green">On Track</span></td>
+          </tr>
+          <tr>
+            <td>Switch</td>
+            <td>PO1002, PO1005</td>
+            <td>Mar-2027</td>
+            <td>Feb-2027</td>
+            <td>Mar-2027</td>
+            <td><span class="badge badge-red">At Risk</span></td>
+          </tr>
+          <tr>
+            <td>Rack</td>
+            <td>PO1003</td>
+            <td>Dec-2026</td>
+            <td>Dec-2026</td>
+            <td>Dec-2026</td>
+            <td><span class="badge badge-green">On Track</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Milestones ── -->
+  <div class="card">
+    <h2>Milestones</h2>
+    <div class="milestone-row header">
+      <div>Milestone</div>
+      <div>Status</div>
+      <div>Completion Date</div>
+    </div>
+    <div class="milestone-row">
+      <div>Requirements</div>
+      <div><span class="badge badge-green">Complete</span></div>
+      <div>06/15/2026</div>
+    </div>
+    <div class="milestone-row">
+      <div>PO Creation</div>
+      <div><span class="badge badge-green">Complete</span></div>
+      <div>06/25/2026</div>
+    </div>
+    <div class="milestone-row">
+      <div>Hardware ETA</div>
+      <div><span class="badge badge-yellow">In Progress</span></div>
+      <div>01/2027</div>
+    </div>
+    <div class="milestone-row">
+      <div>Deployment</div>
+      <div><span class="badge badge-gray">Pending</span></div>
+      <div>03/2027</div>
+    </div>
+  </div>
+
+  <!-- ── Risks ── -->
+  <div class="card">
+    <h2>Risks</h2>
+    <div class="risk-row header">
+      <div>Risk</div>
+      <div>Category</div>
+      <div>Impact</div>
+      <div>Owner</div>
+      <div>Mitigation</div>
+    </div>
+    <div class="risk-row">
+      <div>Switch Delay</div>
+      <div>BOM Status</div>
+      <div><span class="badge badge-red">High</span></div>
+      <div>John</div>
+      <div>Validate alternate shipment plan</div>
+    </div>
+    <div class="risk-row">
+      <div>PO Lead Time Slip</div>
+      <div>PO Status</div>
+      <div><span class="badge badge-yellow">Medium</span></div>
+      <div>Jessie</div>
+      <div>Expedite vendor confirmation</div>
+    </div>
+    <div class="risk-row">
+      <div>Vendor Allocation Issue</div>
+      <div>Procurement</div>
+      <div><span class="badge badge-yellow">Medium</span></div>
+      <div>Amber</div>
+      <div>Rebalance supplier distribution</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
